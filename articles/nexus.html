@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Nexus: a complete amateur radio station – ON5EE">Nexus : une station radioamateur complète – ON5EE</title>
+<meta name="description" content="Article sur Nexus, logiciel libre tout-en-un pour la station radioamateur : Hamlib, FT8, journal ADIF, diplômes et presque toutes les radios CAT.">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://on5ee.be/articles/nexus.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 54V22M20 54l12-32 12 32' stroke='%234da3ff' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../illu.css">
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../index.html">ON5EE</a><nav style="display:flex;align-items:center;gap:10px;position:static;transform:none;visibility:visible;background:none;border:0"><a href="../index.html#articles" data-en="← Back to articles">← Retour aux articles</a><button class="langbtn" type="button" data-setlang aria-label="English version" data-en-aria-label="Version française"><span class="lf">FR</span><span class="sep">/</span><span class="le">EN</span></button></nav></div></header>
+<main class="legal"><div class="wrap article">
+<div class="illu-wrap"><svg class="illu" viewBox="0 0 600 280" role="img" aria-label="Illustration : une fenêtre Nexus réunissant radio, modes et journal de trafic" data-en-aria-label="Illustration: a Nexus window bringing together the radio, the modes and the logbook">
+<rect class="st" x="40" y="28" width="520" height="224" rx="12"/>
+<rect x="40" y="28" width="520" height="36" rx="12" fill="#0c1a33" stroke="#2f7bff" stroke-width="1.6"/>
+<rect x="40" y="48" width="520" height="16" fill="#0c1a33"/>
+<circle class="fc" cx="58" cy="46" r="4"/><circle class="fc" cx="74" cy="46" r="4"/><circle class="k" cx="90" cy="46" r="4"/>
+<text class="lbl" x="112" y="52">NEXUS</text>
+<text class="lbl s" x="400" y="52" data-en="ONE STATION · ONE LOG">UNE STATION · UN JOURNAL</text>
+<rect class="st" x="58" y="80" width="150" height="72" rx="8"/>
+<text class="lbl s" x="70" y="100" data-en="RADIO">RADIO</text>
+<text class="lbl" x="70" y="124">14.074</text>
+<text class="lbl s" x="70" y="142">USB · CAT</text>
+<g class="st">
+  <rect x="226" y="80" width="70" height="28" rx="6"/>
+  <rect x="304" y="80" width="70" height="28" rx="6"/>
+  <rect x="382" y="80" width="70" height="28" rx="6"/>
+  <rect x="460" y="80" width="78" height="28" rx="6"/>
+</g>
+<text class="lbl s" x="244" y="98">FT8</text>
+<text class="lbl s" x="324" y="98">CW</text>
+<text class="lbl s" x="400" y="98">SSB</text>
+<text class="lbl s" x="476" y="98">APRS</text>
+<g class="st2 flow"><path d="M208 116H226"/><path d="M133 152V168"/></g>
+<rect class="st" x="58" y="168" width="484" height="64" rx="8"/>
+<text class="lbl s" x="72" y="190" data-en="LOGBOOK · DXCC WAS WAZ · LoTW QRZ ClubLog eQSL">JOURNAL · DXCC WAS WAZ · LoTW QRZ ClubLog eQSL</text>
+<text class="lbl s" x="72" y="214">HAMLIB · ICOM · YAESU · KENWOOD · ELECRAFT · XIEGU</text>
+<circle class="pkt pulse" cx="520" cy="206" r="4"/>
+</svg></div>
+<div data-lang="fr" lang="fr-BE"><p class="meta">Article · ON5EE · décembre 2026</p>
+<h1>Nexus : une station complète, presque toutes les radios</h1>
+<p>Installer WSJT-X pour le FT8, un journal de trafic pour les QSO, un programme pour la CW, un autre pour le RTTY, un client LoTW, un afficheur de propagation… et encore un pilote pour la radio. C’est le quotidien de beaucoup de stations. <strong>Nexus</strong>, développé par KD9TAW, propose autre chose : <strong>un seul programme</strong> pour piloter la station, décoder, journaliser et suivre les diplômes.</p>
+<p>Nexus est un logiciel <strong>libre et gratuit</strong> (licence GPL-3.0). Il n’y a rien à acheter et aucun compte à créer. Il tourne sous <strong>Windows, macOS, Linux et Raspberry Pi</strong>. La version citée ici est la <strong>1.25.1</strong>, d’après le site officiel et les publications GitHub au moment de la rédaction (décembre 2026).</p>
+<h2>Un programme au lieu de six</h2>
+<p>Sur le site du projet, Nexus se présente comme le logiciel d’une station tout-en-un : décodage, journal, cartes, alertes et, sur les postes qui le permettent, le panadapter, dans <strong>une seule fenêtre</strong>, avec <strong>un seul journal</strong>, pour <strong>une radio ou jusqu’à trois</strong>.</p>
+<p>Les modes habituellement répartis entre plusieurs applications y sont réunis. FT8 et FT4 suivent le comportement de WSJT-X : JTAlert, GridTracker et le journal voient Nexus <strong>comme un WSJT-X</strong>. La CW, la phonie, le RTTY, le PSK31, le SSTV, l’APRS, le JS8, les satellites et les concours tournent dans le même programme et s’écrivent au même endroit.</p>
+<p>L’assistant de premier lancement demande l’indicatif et le locator, la radio, le journal et la classe de licence. La fonction <em>Detect my radio</em> cherche un poste USB, ou un FlexRadio sur le réseau, et remplit le port et la carte son.</p>
+<h2>Presque toutes les radios : Hamlib est déjà dedans</h2>
+<p>C’est le point fort pour une station où plusieurs postes se côtoient. <strong>Hamlib est intégré à chaque téléchargement</strong>, sur toutes les plateformes : il n’y a rien d’autre à installer pour le contrôle CAT. Nexus pilote ainsi <strong>la plupart des radios CAT</strong> — Icom, Yaesu, Kenwood, Elecraft, Xiegu, FlexRadio et d’autres. Toute radio prise en charge par Hamlib fonctionne avec Nexus, qu’elle figure ou non dans la liste courte : dans les réglages, on peut afficher tous les modèles ou saisir le numéro Hamlib du poste.</p>
+<p>Quelques liaisons vont plus loin :</p>
+<ul>
+<li>sur certains Icom (notamment IC-7300, IC-7610, IC-9700, IC-705, IC-905), une connexion CI-V propre à Nexus affiche le spectre de la radio comme un vrai panadapter (accès anticipé) ;</li>
+<li>la connexion Icom par le réseau (réception et contrôle seulement) et le client FlexRadio de Nexus sont indiqués comme <strong>bêta</strong> dans l’application ;</li>
+<li>on peut brancher jusqu’à <strong>trois radios</strong>, avec une table de routage qui envoie chaque bande et chaque mode vers le bon poste.</li>
+</ul>
+<p>Nexus peut aussi se connecter au CAT déjà servi par un autre programme (FLRig, un <strong>rigctld</strong> distant, Thetis, SDR Console, etc.).</p>
+<h2>Les modes</h2>
+<p>Chaque mode que Nexus décode, il le transmet aussi, d’après la documentation officielle. Au menu notamment :</p>
+<ul>
+<li><strong>FT8 et FT4</strong>, le cœur du logiciel, avec le séquenceur de WSJT-X ; le décodeur est construit à partir des sources DSP de WSJT-X ;</li>
+<li>d’autres modes de la famille WSJT-X, parmi lesquels Q65, FST4, MSK144, JT65 et WSPR ;</li>
+<li><strong>JS8</strong>, compatible à l’antenne avec JS8Call ;</li>
+<li><strong>CW</strong> (keying par CAT, ligne série, WinKeyer K1EL ou carte son) ;</li>
+<li><strong>SSB et FM</strong>, avec un keyer vocal et le décalage relais / CTCSS ;</li>
+<li><strong>RTTY</strong>, <strong>PSK31</strong>, <strong>SSTV</strong> et <strong>APRS</strong> (y compris une iGate en réception seulement) ;</li>
+<li>le suivi des <strong>satellites</strong> (passages, correction Doppler, rotator) ;</li>
+<li>un <strong>mode concours</strong> (Field Day, Sweepstakes, concours VHF ARRL, CQ WW, CQ WPX, plusieurs QSO parties d’États américains, entre autres).</li>
+</ul>
+<p>Nexus envoie les messages UDP de WSJT-X, ce qui permet de continuer à utiliser JTAlert ou GridTracker. Un mode compagnon permet aussi de travailler à partir des décodages d’un WSJT-X, JTDX ou MSHV qui garde la radio.</p>
+<p>Ce que Nexus ne fait pas — et le dit : il n’a pas de rôle <em>Fox</em> pour faire tourner une DXpedition ; l’iGate APRS n’émet jamais vers l’antenne ; le DMR, le D-STAR et le Fusion apparaissent dans la recherche de relais mais ne sont pas programmés par le logiciel.</p>
+<h2>Un journal, des diplômes, les confirmations</h2>
+<p>Tous les modes partagent <strong>un seul journal ADIF</strong>, conservé sur l’ordinateur, avec une copie ADIF tenue à jour et des sauvegardes automatiques. Les diplômes — <strong>DXCC, WAS, WAZ, VUCC, IOTA</strong>, ainsi que Challenge et Honor Roll — sont calculés <strong>localement</strong>, à partir du journal, sans compte obligatoire.</p>
+<p>Une fois les connecteurs configurés, les contacts peuvent partir, au fil de l’eau, vers <strong>LoTW</strong> (via TQSL), <strong>QRZ</strong>, <strong>ClubLog</strong>, <strong>eQSL</strong>, et d’autres services prévus (HRDLog, Cloudlog ou Wavelog, DXKeeper, les journaux de concours). Les mots de passe de ces services restent dans le <strong>trousseau du système d’exploitation</strong> : ils ne sont pas écrits dans les fichiers de réglages ni dans les journaux.</p>
+<h2>Les règles de sécurité de la station</h2>
+<p>Nexus affiche clairement la manière dont il traite l’émetteur :</p>
+<ul>
+<li>il s’ouvre en <strong>lecture seule</strong> : se connecter à la radio ne change rien tant que l’opérateur n’agit pas ;</li>
+<li>il n’émet <strong>que sur ordre</strong> : l’émission est un interrupteur que l’on actionne, jamais un départ automatique au lancement ;</li>
+<li>un <strong>chien de garde</strong> coupe une émission laissée sans surveillance au bout de <strong>six minutes</strong> ;</li>
+<li>la classe de licence peut verrouiller l’émission hors des segments autorisés. Attention : ce verrouillage suit les règles <strong>américaines (FCC Part 97, Région 2 de l’UIT)</strong>. Aucun autre plan de bande national n’est modélisé ; hors des États-Unis, la documentation invite à choisir l’option qui désactive ce verrouillage, et à rester soi-même dans les limites de sa licence.</li>
+</ul>
+<h2>À la station ON5EE</h2>
+<p>Le catalogue officiel des radios recense le <strong>Yaesu FT-710</strong> et le <strong>Yaesu FTX-1</strong> (modèles Hamlib 1049 et 1051). Ce sont les deux postes HF de la station ON5EE (FT-710 et FTX-1 Optima). Cela ne remplace pas un essai sur le poste, mais ces modèles font bien partie de la liste publiée.</p>
+<p>Sur Mac, Nexus est proposé en versions <strong>Apple Silicon et Intel</strong>, signées et notariées. L’interface existe notamment en <strong>français</strong>.</p>
+<p>Pour le CAT, Nexus lance en interne son propre <strong>rigctld</strong>, par défaut sur le port <strong>4534</strong>. On peut aussi lui indiquer un rigctld déjà en service, via le modèle <strong>NET rigctl</strong>. Si un rigctld tourne déjà sur le port habituel <strong>4532</strong>, deux chemins sont donc possibles : pointer Nexus vers ce serveur existant, ou le laisser démarrer le sien sur 4534. Nexus propose en outre un <strong>courtier CAT</strong> compatible rigctld, pour partager la radio avec d’autres programmes ; ce courtier écoute par défaut sur le port 4532. Dans tous les cas, un seul programme doit occuper un port donné.</p>
+<h2>Pour commencer</h2>
+<p>Les installeurs se téléchargent sur le <a href="https://hamradiotools.io/" target="_blank" rel="noopener">site officiel</a> et sur la page des versions GitHub. Le code source est public : <a href="https://github.com/kd9taw/Nexus" target="_blank" rel="noopener">github.com/kd9taw/Nexus</a>. Sous Windows, l’installateur n’est pas encore signé : SmartScreen peut afficher un avertissement au premier lancement (<em>Plus d’infos</em>, puis <em>Exécuter quand même</em>). On peut importer un journal ADIF existant ; les correspondants déjà travaillés apparaissent alors avec la marque B4.</p>
+<h2>Note réglementaire (Belgique)</h2>
+<p class="note">L’émission sur les bandes radioamateurs, quel que soit le logiciel utilisé, est réservée aux <strong>radioamateurs titulaires d’une licence</strong> délivrée par l’IBPT, dans le respect des conditions de leur licence et du plan de bande. Nexus est un outil : c’est l’opérateur qui reste responsable de la fréquence, de la puissance et de l’identification.</p>
+</div>
+<div data-lang="en" lang="en"><p class="meta">Article · ON5EE · December 2026</p>
+<h1>Nexus: a complete station, and almost every radio</h1>
+<p>WSJT-X for FT8, a logbook for the QSOs, one program for CW, another for RTTY, a LoTW client, a propagation display… and yet another program to drive the radio. That is everyday life at many stations. <strong>Nexus</strong>, written by KD9TAW, offers something else: <strong>one program</strong> to control the station, decode, log and keep track of awards.</p>
+<p>Nexus is <strong>free, open-source software</strong> (GPL-3.0 licence). There is nothing to buy and no account to create. It runs on <strong>Windows, macOS, Linux and the Raspberry Pi</strong>. The version cited here is <strong>1.25.1</strong>, according to the official website and the GitHub releases at the time of writing (December 2026).</p>
+<h2>One program instead of six</h2>
+<p>On the project website, Nexus is presented as all-in-one station software: decoding, logging, maps, alerts and, on radios that can provide it, the panadapter, in <strong>one window</strong>, with <strong>one log</strong>, for <strong>one radio or up to three</strong>.</p>
+<p>Modes that usually live in separate applications are brought together. FT8 and FT4 follow WSJT-X behaviour: JTAlert, GridTracker and your logger see Nexus <strong>as WSJT-X</strong>. CW, phone, RTTY, PSK31, SSTV, APRS, JS8, satellites and contests run in the same program and write to the same place.</p>
+<p>The first-run wizard asks for your callsign and grid, the radio, your log and your licence class. <em>Detect my radio</em> looks for a USB rig, or a FlexRadio on the network, and fills in the port and the sound card.</p>
+<h2>Almost every radio: Hamlib is already inside</h2>
+<p>This is the strong point for a station with several transceivers. <strong>Hamlib is built into every download</strong>, on every platform: nothing else has to be installed for CAT control. Nexus therefore drives <strong>most CAT radios</strong> — Icom, Yaesu, Kenwood, Elecraft, Xiegu, FlexRadio and others. Any radio Hamlib supports works with Nexus, whether or not it is on the short list: in the settings you can show all models, or type the radio’s Hamlib model number.</p>
+<p>Some connections go further:</p>
+<ul>
+<li>on certain Icom radios (notably the IC-7300, IC-7610, IC-9700, IC-705 and IC-905), Nexus’s own CI-V connection shows the radio’s spectrum as a real panadapter (early access);</li>
+<li>the Icom network connection (receive and control only) and Nexus’s own FlexRadio client are marked <strong>Beta</strong> in the app;</li>
+<li>you can connect up to <strong>three radios</strong>, with a routing table that sends each band and mode to the right rig.</li>
+</ul>
+<p>Nexus can also connect to CAT already served by another program (FLRig, a remote <strong>rigctld</strong>, Thetis, SDR Console, and so on).</p>
+<h2>The modes</h2>
+<p>Every mode Nexus decodes, it also transmits, according to the official documentation. The list includes:</p>
+<ul>
+<li><strong>FT8 and FT4</strong>, the core of the software, with WSJT-X’s sequencer; the decoder is built from WSJT-X’s own DSP sources;</li>
+<li>other modes in the WSJT-X family, including Q65, FST4, MSK144, JT65 and WSPR;</li>
+<li><strong>JS8</strong>, on-air compatible with JS8Call;</li>
+<li><strong>CW</strong> (keying through CAT, a serial keyline, a K1EL WinKeyer or the sound card);</li>
+<li><strong>SSB and FM</strong>, with a voice keyer and repeater shift / CTCSS;</li>
+<li><strong>RTTY</strong>, <strong>PSK31</strong>, <strong>SSTV</strong> and <strong>APRS</strong> (including a receive-only iGate);</li>
+<li><strong>satellite</strong> work (pass schedules, Doppler correction, rotator tracking);</li>
+<li>a <strong>contest mode</strong> (Field Day, Sweepstakes, the ARRL VHF contests, CQ WW, CQ WPX, several US state QSO parties, among others).</li>
+</ul>
+<p>Nexus sends the WSJT-X UDP messages, so you can keep using JTAlert or GridTracker. Companion mode can also work from the decodes of a WSJT-X, JTDX or MSHV that keeps the radio.</p>
+<p>What Nexus does not do — and says so: it has no <em>Fox</em> role for running a DXpedition; the APRS iGate never transmits to the air; DMR, D-STAR and Fusion appear in the repeater search but are not programmed by the software.</p>
+<h2>One log, awards and confirmations</h2>
+<p>Every mode shares <strong>one ADIF logbook</strong>, kept on your computer, with a plain ADIF copy kept up to date and automatic backups. Awards — <strong>DXCC, WAS, WAZ, VUCC, IOTA</strong>, as well as Challenge and Honor Roll — are worked out <strong>locally</strong> from your own log, with no account required.</p>
+<p>Once the connectors are set up, contacts can go, as you log them, to <strong>LoTW</strong> (through TQSL), <strong>QRZ</strong>, <strong>ClubLog</strong>, <strong>eQSL</strong>, and other supported services (HRDLog, Cloudlog or Wavelog, DXKeeper, contest loggers). Passwords for those services stay in the <strong>operating system’s keychain</strong>: they are never written to settings files or logs.</p>
+<h2>How Nexus treats the station</h2>
+<p>Nexus is explicit about how it handles the transmitter:</p>
+<ul>
+<li>it opens <strong>read-only</strong>: connecting to the radio changes nothing until you act;</li>
+<li>it transmits <strong>only when you say so</strong>: TX is a switch you turn on, never something that keys up on launch;</li>
+<li>a <strong>watchdog</strong> stops a transmission left unattended for <strong>six minutes</strong>;</li>
+<li>your licence class can lock transmit out of the segments you are not licensed for. Note: that lockout follows <strong>US rules (FCC Part 97, ITU Region 2)</strong>. No other national band plan is modelled; outside the United States, the documentation asks you to choose the option that turns the lockout off, and to stay within your own licence yourself.</li>
+</ul>
+<h2>At the ON5EE station</h2>
+<p>The official radio catalogue lists the <strong>Yaesu FT-710</strong> and the <strong>Yaesu FTX-1</strong> (Hamlib models 1049 and 1051). Those are the two HF radios at the ON5EE station (FT-710 and FTX-1 Optima). That is not a substitute for trying it on the rig, but both models are on the published list.</p>
+<p>On a Mac, Nexus is available in <strong>Apple Silicon and Intel</strong> builds, signed and notarized. The interface includes <strong>French</strong>, among other languages.</p>
+<p>For CAT, Nexus starts its own <strong>rigctld</strong> internally, on port <strong>4534</strong> by default. It can also be pointed at a rigctld that is already running, through the <strong>NET rigctl</strong> model. If a rigctld is already listening on the usual port <strong>4532</strong>, two paths are therefore available: point Nexus at that existing server, or let Nexus start its own on 4534. Nexus also offers a rigctld-compatible <strong>CAT broker</strong>, so other programs can share the radio; that broker listens on port 4532 by default. In every case, only one program should occupy a given port.</p>
+<h2>Getting started</h2>
+<p>Installers are downloaded from the <a href="https://hamradiotools.io/" target="_blank" rel="noopener">official website</a> and from the GitHub releases page. The source is public: <a href="https://github.com/kd9taw/Nexus" target="_blank" rel="noopener">github.com/kd9taw/Nexus</a>. On Windows the installer is not code-signed yet: SmartScreen may warn on the first run (<em>More info</em>, then <em>Run anyway</em>). You can import an existing ADIF log; stations you have already worked then show a B4 mark.</p>
+<h2>Regulatory note (Belgium)</h2>
+<p class="note">Transmitting on the amateur bands, whatever software is used, is reserved for <strong>licensed radio amateurs</strong> holding a BIPT licence, within the conditions of their licence and the band plan. Nexus is a tool: the operator remains responsible for the frequency, the power and identification.</p>
+</div>
+<h2 data-en="Sources">Sources</h2><ul class="src"><li><a href="https://hamradiotools.io/" target="_blank" rel="noopener">Ham Radio Tools – Nexus (site officiel / official site)</a></li><li><a href="https://hamradiotools.io/features/" target="_blank" rel="noopener">Nexus – features</a></li><li><a href="https://hamradiotools.io/radios/" target="_blank" rel="noopener">Nexus – radios</a></li><li><a href="https://github.com/kd9taw/Nexus" target="_blank" rel="noopener">GitHub – kd9taw/Nexus</a></li><li><a href="https://github.com/kd9taw/Nexus/blob/main/docs/OVERVIEW.md" target="_blank" rel="noopener">Nexus – docs/OVERVIEW.md</a></li><li><a href="https://github.com/kd9taw/Nexus/blob/main/docs/manual/Getting-Started.md" target="_blank" rel="noopener">Nexus – Getting Started</a></li><li><a href="https://github.com/kd9taw/Nexus/blob/main/docs/manual/Rig-and-Audio-Setup.md" target="_blank" rel="noopener">Nexus – Rig & CAT settings</a></li><li><a href="https://github.com/kd9taw/Nexus/releases/tag/v1.25.1" target="_blank" rel="noopener">Nexus 1.25.1 – GitHub release</a></li><li><a href="https://www.ibpt.be/" target="_blank" rel="noopener">IBPT / BIPT</a></li></ul><p><a class="btn ghost" href="../index.html#articles" data-en="← Back to articles">← Retour aux articles</a></p>
+</div></main>
+<footer><div class="wrap"><div class="seventy">73 de ON5EE</div><div><a href="../index.html" data-en="Home">Accueil</a> · <a href="../mentions-legales.html" data-en="Legal notice">Mentions légales</a></div></div></footer>
+<script src="../i18n.js"></script><script src="../illu.js" defer></script>
+</body></html>
