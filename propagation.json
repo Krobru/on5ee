@@ -1,27 +1,10 @@
 {
-  "updated": "2026-12-23T17:24:00Z",
-  "source": "N0NBH / NOAA SWPC",
-  "sfi": 87,
-  "ssn": 16,
-  "aindex": 3,
-  "kindex": 3,
+  "updated": "2026-12-22T22:00:00Z",
+  "source": "NOAA SWPC",
+  "sfi": 88,
+  "ssn": 73.13,
+  "aindex": 18,
+  "kindex": 3.33,
   "xray": "B2.5",
-  "bands": {
-    "80m-40m": {
-      "day": "poor",
-      "night": "fair"
-    },
-    "30m-20m": {
-      "day": "fair",
-      "night": "fair"
-    },
-    "17m-15m": {
-      "day": "poor",
-      "night": "poor"
-    },
-    "12m-10m": {
-      "day": "poor",
-      "night": "poor"
-    }
-  }
+  "bands": {}
 }
